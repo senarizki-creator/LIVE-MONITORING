@@ -181,7 +181,7 @@ main {
   flex: 1.15;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 10px;
 }
 
@@ -189,13 +189,14 @@ main {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 10px 14px;
   border-top: 5px solid var(--red);
   box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  min-height: 0;
   height: 100%;
 }
 .stall-card.free {
@@ -239,7 +240,7 @@ main {
   justify-content: center;
 }
 .stall-body .q-num {
-  font: 800 clamp(44px, 5.5vw, 72px)/1 'Barlow Condensed', sans-serif;
+  font: 800 clamp(36px, 4.5vw, 64px)/1 'Barlow Condensed', sans-serif;
   color: #fff;
   letter-spacing: -0.5px;
 }
@@ -615,7 +616,7 @@ main {
     <div class="brand-section">
       <div class="badge-live">Live TV</div>
       <h1>Monitoring Antrian Service</h1>
-      <!-- Badge Cabang Monitor TV Paten: CDG -->
+      <!-- Badge Cabang Monitor TV Paten: JSL -->
       <div class="site-pill" id="btnSitePill" style="cursor:default;" title="Cabang Monitor TV: JSL (Paten)">
         Cabang: <b id="siteBadgeTxt">JSL</b>
       </div>
@@ -721,11 +722,11 @@ function getScriptUrl() {
   return DEFAULT_SCRIPT_URL;
 }
 
-/* ================= KUNCI CABANG TV PATEN: CDG ================= */
+/* ================= KUNCI CABANG TV PATEN: JSL ================= */
 const DEFAULT_SITE = "JSL";
 let activeSite = "JSL";
 let sites = ["JSL"];
-let siteStalls = JSON.parse(localStorage.getItem("sq_site_stalls") || '{"CDG":2}');
+let siteStalls = JSON.parse(localStorage.getItem("sq_site_stalls") || '{"JSL":2}');
 
 // Kunci permanen ke storage browser TV
 localStorage.setItem("sq_tv_site", "JSL");
@@ -753,7 +754,7 @@ function maskPlate(p) {
 /* Local Records Cache: dimuat awal agar layar TV langsung tampil tanpa jeda */
 let records = JSON.parse(localStorage.getItem("sq_recs") || "[]");
 
-/* Update Tampilan Badge Cabang (Paten CDG) */
+/* Update Tampilan Badge Cabang (Paten JSL) */
 function updateSiteBadgeUI() {
   const b = $("#siteBadgeTxt");
   if (b) b.textContent = "JSL";
@@ -953,17 +954,12 @@ function render() {
     r.tanggal === t
   );
 
-  // 1. DAFTAR STALL DINAMIS CABANG INI
+  // 1. DAFTAR STALL DINAMIS CABANG INI (HANYA DATA HARI INI agar data lama spt Reguler 1 tgl lama tidak muncul)
   const siteKey = (activeSite || "").toUpperCase();
   const curStallCount = (siteStalls && siteStalls[siteKey] && parseInt(siteStalls[siteKey], 10) > 0)
     ? parseInt(siteStalls[siteKey], 10)
     : 2;
   let stallList = Array.from({ length: curStallCount }, (_, i) => "Stall " + (i + 1));
-  // Kartu stall hanya memakai antrean hari ini; status lama tidak mengisi stall kosong.
-  // Jika ada konflik stall, prioritaskan pekerjaan yang paling baru dimulai.
-  const siteWorkingRecs = todayRecs.filter(r =>
-    r.status === "Dikerjakan" || r.status === "Create SCL"
-  ).sort((a, b) => (Date.parse(b.mulai) || 0) - (Date.parse(a.mulai) || 0));
   const usedStalls = new Set(todayRecs.map(r => r.stall).filter(Boolean));
   usedStalls.forEach(s => {
     if (!stallList.includes(s)) stallList.push(s);
@@ -972,7 +968,7 @@ function render() {
 
   // Render Stalls
   const stallsHtml = stallList.map(stallName => {
-    const activeRec = siteWorkingRecs.find(r => r.stall === stallName);
+    const activeRec = todayRecs.find(r => (r.status === "Dikerjakan" || r.status === "Create SCL") && r.stall === stallName);
     if (activeRec) {
       return `
         <div class="stall-card busy">
@@ -1032,7 +1028,7 @@ function render() {
         <div class="q-no">${esc(r.no_antrian)}</div>
         <div class="seq">Urutan ke-${i + 1}</div>
         <div class="veh">${esc(maskPlate(r.plat))}</div>
-        <div class="dur live-timer" data-start="${r.checkin}">Tunggu: ${dur(mins(r.checkin))}</div>
+        <div class="dur live-timer" data-start="${r.checkin || r.dibuat || ''}">Tunggu: ${dur(mins(r.checkin || r.dibuat))}</div>
       </div>
     `).join("");
   }
@@ -1058,7 +1054,7 @@ function render() {
       </div>
       <div class="wip-time">
         <div class="time-main">${r.mulai ? 'Mulai ' + hm(r.mulai) : (r.dibuat ? 'Masuk ' + hm(r.dibuat) : 'WIP')}</div>
-        <span class="time-sub">${(r.mulai || r.dibuat) ? dur(mins(r.mulai || r.dibuat)) + ' lalu' : '-'}</span>
+        <span class="time-sub live-ago" data-ago="${r.mulai || r.dibuat || ''}">${(r.mulai || r.dibuat) ? dur(mins(r.mulai || r.dibuat)) + ' lalu' : '-'}</span>
       </div>
     </div>
   `;
@@ -1110,7 +1106,7 @@ function render() {
       </div>
       <div class="fbb-time">
         <div class="time-main">Selesai ${hm(r.selesai)}</div>
-        <span class="time-sub">${r.selesai ? dur(mins(r.selesai)) + ' lalu' : '-'}</span>
+        <span class="time-sub live-ago" data-ago="${r.selesai || ''}">${r.selesai ? dur(mins(r.selesai)) + ' lalu' : '-'}</span>
       </div>
     </div>
   `;
@@ -1160,7 +1156,7 @@ function render() {
       </div>
       <div class="done-time">
         <div class="time-main">Invoice ${hm(r.selesai)}</div>
-        <span class="time-sub">${r.selesai ? dur(mins(r.selesai)) + ' lalu' : '-'}</span>
+        <span class="time-sub live-ago" data-ago="${r.selesai || ''}">${r.selesai ? dur(mins(r.selesai)) + ' lalu' : '-'}</span>
       </div>
     </div>
   `;
@@ -1275,6 +1271,12 @@ function tick() {
       const isWait = el.classList.contains("dur");
       const d = dur(mins(s));
       el.textContent = isWait ? "Tunggu: " + d : d;
+    }
+  });
+  document.querySelectorAll(".live-ago[data-ago]").forEach(el => {
+    const s = el.dataset.ago;
+    if (s) {
+      el.textContent = dur(mins(s)) + " lalu";
     }
   });
 }
