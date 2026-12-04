@@ -959,11 +959,12 @@ function render() {
     ? parseInt(siteStalls[siteKey], 10)
     : 2;
   let stallList = Array.from({ length: curStallCount }, (_, i) => "Stall " + (i + 1));
-  const siteWorkingRecs = records.filter(r =>
-    (!r.site || r.site.toUpperCase() === activeSite.toUpperCase()) &&
-    (r.status === "Dikerjakan" || r.status === "Create SCL")
-  );
-  const usedStalls = new Set([...todayRecs, ...siteWorkingRecs].map(r => r.stall).filter(Boolean));
+  // Kartu stall hanya memakai antrean hari ini; status lama tidak mengisi stall kosong.
+  // Jika ada konflik stall, prioritaskan pekerjaan yang paling baru dimulai.
+  const siteWorkingRecs = todayRecs.filter(r =>
+    r.status === "Dikerjakan" || r.status === "Create SCL"
+  ).sort((a, b) => (Date.parse(b.mulai) || 0) - (Date.parse(a.mulai) || 0));
+  const usedStalls = new Set(todayRecs.map(r => r.stall).filter(Boolean));
   usedStalls.forEach(s => {
     if (!stallList.includes(s)) stallList.push(s);
   });
@@ -971,8 +972,7 @@ function render() {
 
   // Render Stalls
   const stallsHtml = stallList.map(stallName => {
-    const activeRec = todayRecs.find(r => (r.status === "Dikerjakan" || r.status === "Create SCL") && r.stall === stallName)
-      || siteWorkingRecs.find(r => r.stall === stallName);
+    const activeRec = siteWorkingRecs.find(r => r.stall === stallName);
     if (activeRec) {
       return `
         <div class="stall-card busy">
