@@ -132,39 +132,73 @@ header {
 
 .controls {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: stretch;
+  gap: 8px;
 }
 
 .clk {
-  font: 700 clamp(18px, 1.8vw, 24px) 'Barlow Condensed', sans-serif;
+  font: 700 clamp(18px, 1.8vw, 24px)/1 'Barlow Condensed', sans-serif;
   font-variant-numeric: tabular-nums;
   color: #fff;
   background: #1C2025;
   border: 1px solid #333840;
-  padding: 3px 12px;
+  padding: 6px 12px;
   border-radius: 6px;
   letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-icon {
-  background: var(--card-sub);
-  border: 1px solid var(--line);
+  background: #1C2025;
+  border: 1px solid #333840;
   color: var(--ink);
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 6px;
   cursor: pointer;
-  font: 600 13px Barlow, sans-serif;
-  display: flex;
+  font: 600 13px/1 Barlow, sans-serif;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   transition: all 0.15s;
 }
-.btn-icon:hover, .btn-icon:focus {
+.btn-icon.btn-fs {
+  padding: 6px 12px;
+  font-size: 18px;
+  line-height: 1;
+}
+.btn-icon:hover, .btn-icon:focus-visible {
   background: #262B32;
   color: #fff;
   border-color: var(--red);
   outline: none;
+}
+.theme-toggle {
+  background: #1C2025;
+  border: 1px solid #333840;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible {
+  background: #262B32;
+  color: #fff;
+  border-color: var(--red);
+  outline: none;
+}
+/* MODE CERAH: background luar abu-abu terang mendekati putih + bingkai garis hitam tipis di tepi layar */
+body.theme-light {
+  --bg: #E2E6EC;
+  border: 2px solid #111417;
 }
 
 /* AREA UTAMA (FLEXIBLE HEIGHT) */
@@ -186,8 +220,9 @@ main {
 }
 
 .stall-card {
+  position: relative;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   border-radius: 10px;
   padding: 10px 14px;
   border-top: 5px solid var(--red);
@@ -199,35 +234,92 @@ main {
   min-height: 0;
   height: 100%;
 }
+.stall-break-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(50px, 5.6vw, 82px);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(251, 191, 36, 0.30);
+  -webkit-text-stroke: 1.5px rgba(251, 191, 36, 0.30);
+  transform: rotate(-18deg);
+  user-select: none;
+}
+body.light-mode .stall-break-watermark {
+  color: rgba(180, 83, 9, 0.26);
+  -webkit-text-stroke: 1.5px rgba(180, 83, 9, 0.26);
+}
 .stall-card.free {
   border-top-color: var(--ok);
-  background: linear-gradient(180deg, rgba(28,138,76,0.08) 0%, var(--card) 100%);
+  background: linear-gradient(180deg, rgba(28,138,76,0.08) 0%, var(--card) 100%), var(--card);
 }
 .stall-card.busy {
   border-top-color: var(--red);
   box-shadow: 0 0 20px rgba(213,16,28,0.15);
-  background: linear-gradient(180deg, rgba(213,16,28,0.08) 0%, var(--card) 100%);
+  background: linear-gradient(180deg, rgba(213,16,28,0.08) 0%, var(--card) 100%), var(--card);
 }
 
 .stall-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 6px;
   margin-bottom: 4px;
+}
+.stall-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .stall-name {
   font: 800 clamp(16px, 1.5vw, 20px) 'Barlow Condensed', sans-serif;
   letter-spacing: 0.5px;
   color: #fff;
   text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.stall-tech-row {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  min-width: 0;
+}
+.stall-tech {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #93C5FD;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  padding: 2px 7px;
+  border-radius: 4px;
+  max-width: 100%;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 .stall-status {
-  font-size: 11.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 99px;
-  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.3px;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.25;
 }
 .status-busy { background: var(--red); color: #fff; }
 .status-free { background: rgba(28,138,76,0.2); color: #4ADE80; border: 1px solid var(--ok); }
@@ -299,6 +391,12 @@ main {
   font-variant-numeric: tabular-nums;
   color: #FFA5AB;
 }
+.stall-footer .timer.paused {
+  color: #FBBF24;
+}
+.stall-footer .label.paused {
+  color: #FBBF24;
+}
 
 /* 2. LOWER SECTION (COLUMNS ~45%) */
 .layout-cols {
@@ -320,7 +418,7 @@ main {
 
 .section-card {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   border-radius: 10px;
   padding: 12px 16px;
   display: flex;
@@ -366,7 +464,7 @@ main {
 
 .wait-chip {
   background: var(--card-sub);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 6px;
   padding: 8px 10px;
   display: flex;
@@ -436,7 +534,7 @@ main {
 
 .wip-item, .fbb-item, .done-item {
   background: var(--card-sub);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 6px;
   padding: 8px 12px;
   display: flex;
@@ -523,17 +621,60 @@ main {
 /* FOOTER BAR (COMPACT) */
 .footer-bar {
   background: #111417;
-  border: 1px solid var(--line);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   border-radius: 6px;
-  padding: 6px 14px;
+  padding: 5px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   flex-shrink: 0;
   color: var(--mut);
   font-size: 12.5px;
 }
 .footer-bar b { color: #fff; }
+.footer-stats {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.marquee-box {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 5px;
+  background: #181C21;
+  padding: 4px 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FDE68A;
+  animation: footerTickerScroll 34s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-item {
+  display: inline-block;
+  padding-right: 56px;
+}
+@keyframes footerTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 
 .empty-state {
   color: var(--mut);
@@ -624,7 +765,10 @@ main {
     
     <div class="controls">
       <div class="clk" id="clk">--:--:--</div>
-      <button class="btn-icon" onclick="toggleFullscreen()" title="Layar Penuh (F11)">⛶ Layar Penuh</button>
+      <button type="button" class="btn-icon btn-fs" id="btnFullscreen" onclick="toggleFullscreen()" title="Layar Penuh (F11)" aria-label="Layar Penuh">⛶</button>
+      <button type="button" class="theme-toggle" id="btnThemeToggle" onclick="toggleThemeMode()" title="Ganti Mode Gelap / Cerah" role="switch" aria-checked="false">
+        <span id="themeToggleLabel">🌙</span>
+      </button>
     </div>
   </header>
 
@@ -685,12 +829,14 @@ main {
 
   <!-- FOOTER STATS -->
   <footer class="footer-bar">
-    <div>
+    <div class="footer-stats">
       <span id="infoBookingBelumHadir">Booking hari ini belum hadir: <b>0</b></span> &middot;
       <span>Total diproses hari ini: <b id="infoTotalHariIni">0</b> unit</span>
     </div>
-    <div>
-      <span>Layar Monitor Cabang: <b id="footerSiteName" style="color:#FFB3B8">-</b></span>
+    <div class="marquee-box" aria-label="Pengumuman Booking Service">
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="footerMarqueeTrack"></div>
+      </div>
     </div>
   </footer>
 </div>
@@ -727,6 +873,7 @@ const DEFAULT_SITE = "JSL";
 let activeSite = "JSL";
 let sites = ["JSL"];
 let siteStalls = JSON.parse(localStorage.getItem("sq_site_stalls") || '{"JSL":2}');
+let siteSettings = JSON.parse(localStorage.getItem("sq_tv_settings_" + activeSite) || "null");
 
 // Kunci permanen ke storage browser TV
 localStorage.setItem("sq_tv_site", "JSL");
@@ -743,6 +890,67 @@ const hm = t => t ? new Date(t).toLocaleTimeString("id-ID", { hour: "2-digit", m
 const p2 = n => String(n).padStart(2, "0");
 const dur = s => s == null ? "-" : (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + p2(Math.floor(s % 3600 / 60)) + ":" + p2(s % 60);
 const mins = (a, b) => a ? Math.max(0, Math.round(((b ? new Date(b) : new Date()) - new Date(a)) / 1e3)) : null;
+
+function findStallBreakFromMap(stallsMap, stallName) {
+  if (!stallsMap || typeof stallsMap !== "object" || !stallName) return null;
+  if (stallsMap[stallName] && typeof stallsMap[stallName] === "object") return stallsMap[stallName];
+  const norm = String(stallName).trim().toLowerCase();
+  const matchKey = Object.keys(stallsMap).find(k => String(k).trim().toLowerCase() === norm);
+  return (matchKey && stallsMap[matchKey] && typeof stallsMap[matchKey] === "object") ? stallsMap[matchKey] : null;
+}
+function isStallLiveBreakActive(stallName) {
+  const br = siteSettings && siteSettings.breakState;
+  if (!br || typeof br !== "object") return false;
+  if (br.stalls && typeof br.stalls === "object") {
+    const entry = findStallBreakFromMap(br.stalls, stallName);
+    return !!(entry && entry.active);
+  }
+  return !!br.active;
+}
+function isLiveBreakActive() {
+  const br = siteSettings && siteSettings.breakState;
+  if (!br || typeof br !== "object") return false;
+  if (br.stalls && typeof br.stalls === "object") {
+    return Object.values(br.stalls).some(x => x && x.active);
+  }
+  return !!br.active;
+}
+function calcStallWorkSecs(startIso, endIso, stallName, br) {
+  if (!startIso) return null;
+  const ws = new Date(startIso).getTime();
+  const we = endIso ? new Date(endIso).getTime() : Date.now();
+  if (isNaN(ws) || isNaN(we)) return null;
+  let entry = null;
+  if (br && typeof br === "object") {
+    if (br.stalls && typeof br.stalls === "object") {
+      entry = stallName ? findStallBreakFromMap(br.stalls, stallName) : null;
+    } else {
+      entry = br;
+    }
+  }
+  let effectiveWe = we;
+  if (!endIso && entry && typeof entry === "object" && entry.active && entry.startedAt) {
+    const ps = new Date(entry.startedAt).getTime();
+    if (!isNaN(ps)) effectiveWe = Math.max(ws, ps);
+  }
+  const rawMs = Math.max(0, effectiveWe - ws);
+  let pausedMs = 0;
+  if (entry && typeof entry === "object") {
+    const hist = Array.isArray(entry.history) ? entry.history : [];
+    for (let i = 0; i < hist.length; i++) {
+      const h = hist[i];
+      if (!h || !h.start || !h.end) continue;
+      const ps = new Date(h.start).getTime();
+      const pe = new Date(h.end).getTime();
+      if (!isNaN(ps) && !isNaN(pe) && pe > ps) {
+        const ov = Math.min(effectiveWe, pe) - Math.max(ws, ps);
+        if (ov > 0) pausedMs += ov;
+      }
+    }
+  }
+  return Math.max(0, Math.round((rawMs - pausedMs) / 1000));
+}
+
 
 /* ================= NO PLAT MOTOR (TAMPIL LENGKAP TANPA SENSOR) ================= */
 // Menampilkan nomor plat motor secara utuh dan lengkap tanpa sensor
@@ -796,13 +1004,68 @@ function selectSite(s) {
   fetchData();
 }
 
+let themeMode = localStorage.getItem("sq_tv_theme") || "dark";
+function applyThemeMode(mode) {
+  themeMode = (mode === "light") ? "light" : "dark";
+  const isLight = (themeMode === "light");
+  document.body.classList.toggle("theme-light", isLight);
+  const btn = $("#btnThemeToggle");
+  const lbl = $("#themeToggleLabel");
+  if (btn) {
+    btn.classList.toggle("is-light", isLight);
+    btn.setAttribute("aria-checked", isLight ? "true" : "false");
+  }
+  if (lbl) lbl.textContent = isLight ? "☀️" : "🌙";
+  if (btn) {
+    btn.title = isLight ? "Mode Cerah (klik untuk Gelap)" : "Mode Gelap (klik untuk Cerah)";
+    btn.setAttribute("aria-label", isLight ? "Mode Cerah" : "Mode Gelap");
+  }
+  try { localStorage.setItem("sq_tv_theme", themeMode); } catch(_) {}
+}
+function setThemeMode(mode) {
+  applyThemeMode(mode);
+}
+function toggleThemeMode() {
+  applyThemeMode(themeMode === "light" ? "dark" : "light");
+}
+
+let userExitedFs = false;
+function updateFullscreenBtn() {
+  const b = $("#btnFullscreen");
+  if (!b) return;
+  const isFs = !!document.fullscreenElement;
+  b.textContent = isFs ? "✕" : "⛶";
+  b.title = isFs ? "Keluar Layar Penuh (Esc)" : "Layar Penuh (F11)";
+  b.setAttribute("aria-label", isFs ? "Keluar Layar Penuh" : "Layar Penuh");
+}
+function tryAutoFullscreen() {
+  if (document.fullscreenElement || userExitedFs) return;
+  const el = document.documentElement;
+  if (el && el.requestFullscreen) {
+    Promise.resolve(el.requestFullscreen()).catch(() => {});
+  }
+}
 function toggleFullscreen() {
   if (!document.fullscreenElement) {
+    userExitedFs = false;
     document.documentElement.requestFullscreen().catch(()=>{});
   } else {
+    userExitedFs = true;
     document.exitFullscreen().catch(()=>{});
   }
 }
+document.addEventListener("fullscreenchange", updateFullscreenBtn);
+window.addEventListener("load", () => {
+  tryAutoFullscreen();
+});
+function onFirstUserGestureFs(ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("#btnFullscreen, #btnThemeToggle")) return;
+  tryAutoFullscreen();
+  document.removeEventListener("pointerdown", onFirstUserGestureFs, true);
+  document.removeEventListener("keydown", onFirstUserGestureFs, true);
+}
+document.addEventListener("pointerdown", onFirstUserGestureFs, true);
+document.addEventListener("keydown", onFirstUserGestureFs, true);
 
 /* WakeLock: Cegah TV Android masuk ke mode Sleep / Mati Layar */
 async function requestWakeLock() {
@@ -824,7 +1087,22 @@ try {
     const tvBc = new BroadcastChannel("sq_tv_channel");
     tvBc.onmessage = function(ev) {
       const msg = ev.data;
-      if (!msg || msg.type !== "status_change") return;
+      if (!msg) return;
+      if (msg.type === "settings_change") {
+        if ((msg.site || "").toUpperCase() !== (activeSite || "").toUpperCase()) return;
+        if (msg.settings && typeof msg.settings === "object") {
+          siteSettings = msg.settings;
+          try { localStorage.setItem("sq_tv_settings_" + (activeSite || "").toUpperCase(), JSON.stringify(siteSettings)); } catch(_) {}
+          if (msg.settings.stalls) {
+            siteStalls[(activeSite || "").toUpperCase()] = parseInt(msg.settings.stalls, 10) || 2;
+            try { localStorage.setItem("sq_site_stalls", JSON.stringify(siteStalls)); } catch(_) {}
+          }
+          render();
+          tick();
+        }
+        return;
+      }
+      if (msg.type !== "status_change") return;
       // FILTER KETAT CABANG: Hanya jika cabang sama persis dengan TV ini!
       if ((msg.site || "").toUpperCase() !== (activeSite || "").toUpperCase()) return;
       // Update data di memori TV secara instan
@@ -855,6 +1133,25 @@ window.addEventListener("storage", ev => {
         render();
       }
     } catch(e) {}
+  } else if (ev.key === "sq_cfg" && ev.newValue) {
+    try {
+      const cfgObj = JSON.parse(ev.newValue);
+      const k = (activeSite || "").toUpperCase();
+      const sq = cfgObj && cfgObj.siteQuotas && cfgObj.siteQuotas[k];
+      if (sq && typeof sq === "object") {
+        siteSettings = Object.assign({}, siteSettings || {}, {
+          stalls: sq.stalls,
+          quota: sq.quota,
+          perDate: sq.perDate || {},
+          stallTechs: sq.stallTechs || {},
+          holidays: sq.holidays || {},
+          breakState: sq.breakState || { active: false, startedAt: "", history: [], stalls: {} }
+        });
+        try { localStorage.setItem("sq_tv_settings_" + k, JSON.stringify(siteSettings)); } catch(_) {}
+        render();
+        tick();
+      }
+    } catch(e) {}
   }
 });
 
@@ -876,10 +1173,32 @@ function applyMonitoringData(data) {
     } catch(e) {}
   }
 
-  // 3. Sinkronkan jumlah stall cabang ini
+  // 3. Sinkronkan jumlah stall cabang ini dari Google Sheet (SITE Kolom C + Pengaturan)
   if (data.siteStalls && typeof data.siteStalls === "object") {
-    siteStalls = data.siteStalls;
-    localStorage.setItem("sq_site_stalls", JSON.stringify(siteStalls));
+    const norm = {};
+    Object.keys(data.siteStalls).forEach(k => {
+      const uk = String(k || "").trim().toUpperCase();
+      const val = parseInt(data.siteStalls[k], 10);
+      if (uk && !isNaN(val) && val > 0) norm[uk] = val;
+    });
+    siteStalls = norm;
+    try { localStorage.setItem("sq_site_stalls", JSON.stringify(siteStalls)); } catch(e) {}
+  }
+
+  if (data.settings && typeof data.settings === "object") {
+    const prevBr = siteSettings && siteSettings.breakState;
+    const prevTs = (prevBr && prevBr.updatedAt) ? Number(prevBr.updatedAt) : 0;
+    const nextBr = data.settings.breakState;
+    const nextTs = (nextBr && nextBr.updatedAt) ? Number(nextBr.updatedAt) : 0;
+    const mergedSettings = Object.assign({}, data.settings);
+    if (prevTs > nextTs && (Date.now() - prevTs) < 45000) {
+      mergedSettings.breakState = prevBr;
+    }
+    siteSettings = mergedSettings;
+    try { localStorage.setItem("sq_tv_settings_" + (activeSite || "").toUpperCase(), JSON.stringify(siteSettings)); } catch(e) {}
+  } else {
+    siteSettings = null;
+    try { localStorage.removeItem("sq_tv_settings_" + (activeSite || "").toUpperCase()); } catch(e) {}
   }
 
   updateSiteBadgeUI();
@@ -954,28 +1273,50 @@ function render() {
     r.tanggal === t
   );
 
-  // 1. DAFTAR STALL DINAMIS CABANG INI (HANYA DATA HARI INI agar data lama spt Reguler 1 tgl lama tidak muncul)
+  // 1. DAFTAR STALL DINAMIS CABANG INI (Mengikuti Google Sheet: perDate[hari ini] -> Kolom C SITE -> Pengaturan)
   const siteKey = (activeSite || "").toUpperCase();
-  const curStallCount = (siteStalls && siteStalls[siteKey] && parseInt(siteStalls[siteKey], 10) > 0)
+  let curStallCount = 2;
+  const perDateVal = (siteSettings && siteSettings.perDate && siteSettings.perDate[t] != null)
+    ? parseInt(siteSettings.perDate[t], 10)
+    : NaN;
+  const sheetStallVal = (siteStalls && siteStalls[siteKey] != null)
     ? parseInt(siteStalls[siteKey], 10)
-    : 2;
-  let stallList = Array.from({ length: curStallCount }, (_, i) => "Stall " + (i + 1));
-  const usedStalls = new Set(todayRecs.map(r => r.stall).filter(Boolean));
-  usedStalls.forEach(s => {
-    if (!stallList.includes(s)) stallList.push(s);
-  });
-  stallList.sort((a,b) => a.localeCompare(b, undefined, { numeric: true }));
+    : NaN;
+  const settingsStallVal = (siteSettings && siteSettings.stalls != null)
+    ? parseInt(siteSettings.stalls, 10)
+    : NaN;
+
+  if (!isNaN(perDateVal) && perDateVal > 0) {
+    curStallCount = perDateVal;
+  } else if (!isNaN(sheetStallVal) && sheetStallVal > 0) {
+    curStallCount = sheetStallVal;
+  } else if (!isNaN(settingsStallVal) && settingsStallVal > 0) {
+    curStallCount = settingsStallVal;
+  }
+
+  // Jumlah kotak stall selalu mengikuti persis jumlah stall yang diatur (1..curStallCount)
+  const stallList = Array.from({ length: curStallCount }, (_, i) => "Stall " + (i + 1));
 
   // Render Stalls
   const stallsHtml = stallList.map(stallName => {
     const activeRec = todayRecs.find(r => (r.status === "Dikerjakan" || r.status === "Create SCL") && r.stall === stallName);
+    const techName = (siteSettings && siteSettings.stallTechs && siteSettings.stallTechs[stallName])
+      ? String(siteSettings.stallTechs[stallName]).trim()
+      : "";
+    const techBadge = techName ? `<span class="stall-tech" title="Teknisi: ${esc(techName)}">👷 ${esc(techName)}</span>` : "";
+    const stallPaused = isStallLiveBreakActive(stallName);
+    const breakWatermark = stallPaused ? `<div class="stall-break-watermark" aria-hidden="true">BREAK</div>` : "";
     if (activeRec) {
       return `
         <div class="stall-card busy">
+          ${breakWatermark}
           <div class="stall-header">
-            <span class="stall-name">${esc(stallName)}</span>
+            <div class="stall-title-wrap">
+              <span class="stall-name">${esc(stallName)}</span>
+            </div>
             <span class="stall-status status-busy">Sedang Dikerjakan</span>
           </div>
+          ${techBadge ? `<div class="stall-tech-row">${techBadge}</div>` : ""}
           <div class="stall-body">
             <div class="q-num">${esc(activeRec.no_antrian)}</div>
             <div class="vehicle-info">
@@ -987,25 +1328,29 @@ function render() {
             </div>
           </div>
           <div class="stall-footer">
-            <span class="label">Durasi Dikerjakan</span>
-            <span class="timer live-timer" data-start="${activeRec.mulai}">${dur(mins(activeRec.mulai))}</span>
+            <span class="label ${stallPaused ? 'paused' : ''}">${stallPaused ? '⏸️ Istirahat' : 'Durasi Dikerjakan'}</span>
+            <span class="timer live-timer live-stall-timer ${stallPaused ? 'paused' : ''}" data-start="${activeRec.mulai}" data-stall="${esc(stallName)}">${dur(calcStallWorkSecs(activeRec.mulai, null, stallName, siteSettings ? siteSettings.breakState : null))}</span>
           </div>
         </div>
       `;
     } else {
       return `
         <div class="stall-card free">
+          ${breakWatermark}
           <div class="stall-header">
-            <span class="stall-name">${esc(stallName)}</span>
+            <div class="stall-title-wrap">
+              <span class="stall-name">${esc(stallName)}</span>
+            </div>
             <span class="stall-status status-free">Tersedia</span>
           </div>
+          ${techBadge ? `<div class="stall-tech-row">${techBadge}</div>` : ""}
           <div class="stall-body">
             <div class="free-text">STALL KOSONG</div>
             <div class="free-desc">Siap menerima unit servis berikutnya</div>
           </div>
           <div class="stall-footer">
             <span class="label">Status Stall</span>
-            <span style="font-weight:700;color:#4ADE80;font-size: clamp(14px, 1.4vw, 18px);">STANDBY</span>
+            <span style="font-weight:700;color:${stallPaused ? '#FBBF24' : '#4ADE80'};font-size: clamp(14px, 1.4vw, 18px);">${stallPaused ? '⏸️ ISTIRAHAT' : 'STANDBY'}</span>
           </div>
         </div>
       `;
@@ -1260,16 +1605,40 @@ function initContinuousLoopScroller(id) {
   }, 100);
 }
 
+
+function getFooterAnnouncementText(curDate) {
+  const d = curDate || today();
+  if (d <= "2026-12-25") {
+    return "📢 Kepada Yth. Pelanggan Setia Polytron, Terhitung mulai tanggal 25 Desember 2026, pelayanan service motor listrik hanya dapat dilakukan melalui sistem booking service. Silakan scan QR Code yang telah disediakan untuk melakukan booking jadwal service Anda. Terima kasih atas perhatian dan kerja samanya.";
+  }
+  return "📢 Kepada Yth. Pelanggan Setia Polytron, pelayanan service EV (motor listrik) wajib melakukan booking service terlebih dahulu. Silakan scan QR Code yang telah disediakan untuk melakukan booking jadwal service Anda. Terima kasih atas perhatian dan kerja samanya.";
+}
+
+function updateFooterAnnouncement(curDate) {
+  const track = $("#footerMarqueeTrack");
+  if (!track) return;
+  const d = curDate || today();
+  const mode = (d <= "2026-12-25") ? "pre26" : "post26";
+  if (track.dataset.mode === mode) return;
+  track.dataset.mode = mode;
+  const msg = esc(getFooterAnnouncementText(d));
+  track.innerHTML = `<span class="marquee-item">${msg}</span><span class="marquee-item">${msg}</span>`;
+}
+
 /* Tick clock & live timers (tiap 1 detik) */
 function tick() {
   const n = new Date();
   $("#clk").textContent = n.toLocaleDateString("id-ID", { day: "numeric", month: "short" }) + " " + n.toLocaleTimeString("id-ID");
+  updateFooterAnnouncement();
 
   document.querySelectorAll(".live-timer[data-start]").forEach(el => {
     const s = el.dataset.start;
     if (s) {
       const isWait = el.classList.contains("dur");
-      const d = dur(mins(s));
+      const sec = el.classList.contains("live-stall-timer")
+        ? calcStallWorkSecs(s, null, el.dataset.stall || "", siteSettings ? siteSettings.breakState : null)
+        : mins(s);
+      const d = dur(sec);
       el.textContent = isWait ? "Tunggu: " + d : d;
     }
   });
@@ -1282,7 +1651,9 @@ function tick() {
 }
 
 // Inisialisasi awal
+applyThemeMode(themeMode);
 updateSiteBadgeUI();
+updateFooterAnnouncement();
 render();
 fetchData();
 tick();
